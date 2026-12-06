@@ -48,7 +48,7 @@
     {
       "name": "mattpocock-skills",
       "repo": "https://github.com/mattpocock/skills",
-      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+      "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
       "paths": {
         "skills/engineering/domain-modeling/": ".cursor/skills/domain-modeling/",
         "skills/productivity/writing-for-agents/": ".cursor/skills/writing-for-agents/",
@@ -118,7 +118,7 @@
     {
       "name": "shadcn-ui",
       "repo": "https://github.com/shadcn-ui/ui",
-      "commit": "bfa64ff4d1cb7317d2403ecb176df6826d4caffc",
+      "commit": "28ec0d7ad085fac9a03605318684cc8faa29917b",
       "paths": {
         "skills/shadcn/": ".cursor/skills/shadcn/",
         "LICENSE.md": ".cursor/third-party/shadcn-ui/LICENSE.md"
