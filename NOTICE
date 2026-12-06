@@ -64,7 +64,7 @@ superpowers
 
 mattpocock/skills
   Source:  https://github.com/mattpocock/skills (skills/)
-  Commit:  bbadaa631c37af594e5a05c9cefacd9956136b18
+  Commit:  f72828b1963140a33111a18bb3c4c64ebac305bc
   License: MIT, Copyright (c) 2026 Matt Pocock. See .cursor/third-party/mattpocock-skills/LICENSE.
   Files:   .cursor/skills/domain-modeling, .cursor/skills/writing-for-agents,
            .cursor/skills/wizard, .cursor/skills/grill-me,
@@ -143,7 +143,7 @@ meta/astryx
 
 shadcn-ui/ui
   Source:  https://github.com/shadcn-ui/ui (skills/shadcn/, LICENSE.md)
-  Commit:  bfa64ff4d1cb7317d2403ecb176df6826d4caffc
+  Commit:  28ec0d7ad085fac9a03605318684cc8faa29917b
   License: MIT, Copyright (c) 2023 shadcn. See .cursor/third-party/shadcn-ui/LICENSE.md.
   Files:   .cursor/skills/shadcn
   Changes: none. The official shadcn/ui skill (ui.shadcn.com/docs/skills),
