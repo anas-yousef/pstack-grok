@@ -74,7 +74,7 @@ To refresh a source, edit its commit in `sources.json`. Copy the mapped paths fr
 
 [Cursor's skills documentation](https://cursor.com/docs/skills#frontmatter-fields) requires a matching folder/name and a description. `disable-model-invocation: true` hides a skill from automatic selection, including selection by another skill. The catalog omits that flag; manual `/skill-name` invocation still works. No skill-count cap is documented there. Leave `paths` unset for these repo-wide skills.
 
-Cursor treats nested [`AGENTS.md` files as rules](https://cursor.com/docs/rules#nested-agentsmd-support). The complete Vercel React guide is preserved byte for byte as `vercel-react-best-practices/REFERENCE.md`, linked from its `SKILL.md`, so it is read when needed instead of injected as directory instructions.
+Cursor treats nested [`AGENTS.md` files as rules](https://cursor.com/docs/rules#nested-agentsmd-support). Upstream ships the complete Vercel React guide as `vercel-react-best-practices/REFERENCE.md`, linked from its `SKILL.md`, so it is read when needed instead of injected as directory instructions.
 
 Check the installed metadata with `node --test scripts/init.test.mjs`. For a real first-session check, authenticate with [`cursor-agent login`](https://cursor.com/docs/cli/reference/authentication) or supply `CURSOR_API_KEY`, then run `cursor-agent -p --trust --force --output-format stream-json` in a newly initialized consumer and ask it to report its initial skill catalog before reading files. File checks establish the shipped metadata; only a logged-in CLI or Cloud Agent run establishes runtime discovery.
 
@@ -83,8 +83,7 @@ Check the installed metadata with `node --test scripts/init.test.mjs`. For a rea
 Upstream files are vendored byte for byte except these:
 
 - Skill frontmatter omits `disable-model-invocation: true` across the catalog so all skills can be discovered automatically.
-- `vercel-react-best-practices/AGENTS.md` is renamed `REFERENCE.md` without content changes; its skill and contributor README link to the new name. The longer file mapping in `sources.json` preserves the rename; reapply the SKILL/README link edits after upstream copies.
-- `web-design-guidelines/SKILL.md` upstream fetches `command.md` from the vercel-labs/web-interface-guidelines main branch at run time. The catalog pins that file at `434b7f9` as `web-design-guidelines/REFERENCE.md` (see `sources.json`) and the skill reads it. After copying upstream, point the skill at `REFERENCE.md` again.
+- `accessibility-checklist.md` (`.cursor/references/` and the `references/shared/` copies in `frontend-ui-engineering` and `shipping-and-launch`). Upstream sends audits to `accessibility-engineering`, which the catalog does not ship. The line names this checklist instead.
 - `astryx/SKILL.md` carries one added scope sentence above its managed block (Astryx for visuals only; behaviour follows the Next.js docs, vercel-react-best-practices and web-design-guidelines). Astryx hashes the whole file, so it now counts as edited and `astryx init --user` leaves it alone. Reapply the sentence after copying upstream.
 
 - `setup-pstack/SKILL.md`. One added sentence. It reads and writes the project `.cursor/rules/pstack-models.mdc` when that file exists.
