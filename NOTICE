@@ -31,12 +31,12 @@ them automatically; manual invocation remains available.
 
 pstack
   Source:  https://github.com/cursor/plugins (pstack/)
-  Commit:  c742dd61706fbacc1b95f1a20b7b988cf096ce6c
+  Commit:  67f6abcbeaa4b549c30f7fd7074424b3f747dcab
   License: MIT, Copyright (c) 2026 Lauren Tan. See .cursor/pstack/LICENSE.
   Files:   .cursor/skills (pstack skills), .cursor/agents/comment-sicko.md,
            .cursor/agents/poteto-agent.md, .cursor/pstack/
   Changes: setup-pstack/SKILL.md, show-me-your-work/SKILL.md,
-           poteto-mode/SKILL.md and poteto-mode/playbooks/orchestrate.md.
+           poteto-mode/SKILL.md and poteto-mode/playbooks/eval.md.
            ketchup/SKILL.md uses a plain-words voice sentence.
            make-bot-ui and setup-benny are omitted.
            See README.md.
