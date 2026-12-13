@@ -4,8 +4,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { fileURLToPath } from "node:url";
-import { classifyClaims, run } from "./check-upstream";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { classifyClaims, loadRepoFromGit, run } from "./check-upstream";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalogJson = fs.readFileSync(path.join(root, "sources.json"), "utf8");
@@ -258,6 +258,54 @@ test("a regular file that matches the pin is take and a symlink is review", () =
 		assert.equal(linkResult.exitCode, 1);
 		assert.equal(linkResult.stderr, "");
 		assert.match(linkResult.stdout, / review\n$/);
+	} finally {
+		fs.rmSync(dir, { recursive: true, force: true });
+	}
+});
+
+test("a type change is a modify and an unmapped type change is ignored", () => {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "check-upstream-"));
+	try {
+		const repo = path.join(dir, "up");
+		const sh = (...args) => {
+			const result = spawnSync("git", args, { cwd: repo, encoding: "utf8" });
+			assert.equal(result.status, 0, result.stderr);
+			return result.stdout.trim();
+		};
+		fs.mkdirSync(repo);
+		sh("init", "-q", "-b", "main");
+		fs.writeFileSync(path.join(repo, "CLAUDE.md"), "rules\n");
+		fs.symlinkSync("CLAUDE.md", path.join(repo, "AGENTS.md"));
+		fs.writeFileSync(path.join(repo, "SKILL.md"), "pin-bytes\n");
+		sh("add", "-A");
+		sh("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "pin");
+		const pin = sh("rev-parse", "HEAD");
+		fs.rmSync(path.join(repo, "AGENTS.md"));
+		fs.writeFileSync(path.join(repo, "AGENTS.md"), "rules\n");
+		fs.rmSync(path.join(repo, "SKILL.md"));
+		fs.symlinkSync("CLAUDE.md", path.join(repo, "SKILL.md"));
+		sh("add", "-A");
+		sh("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "tip");
+		const tip = sh("rev-parse", "HEAD");
+
+		const work = path.join(dir, "work");
+		fs.mkdirSync(path.join(work, "vendor"), { recursive: true });
+		fs.writeFileSync(path.join(work, "vendor/SKILL.md"), "pin-bytes\n");
+		const catalogText = JSON.stringify({
+			sources: [
+				{
+					name: "demo",
+					repo: "https://github.com/example/demo",
+					commit: pin,
+					paths: { "SKILL.md": "vendor/SKILL.md" },
+				},
+			],
+		});
+		const loadRepo = (_repoUrl, pinned) => loadRepoFromGit(pathToFileURL(repo).href, pinned);
+		const result = run({ catalogJson: catalogText, root: work, loadRepo });
+		assert.equal(result.stderr, "");
+		assert.equal(result.stdout, `demo ${pin} ${tip} take\n`);
+		assert.equal(result.exitCode, 1);
 	} finally {
 		fs.rmSync(dir, { recursive: true, force: true });
 	}

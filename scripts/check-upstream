@@ -274,7 +274,7 @@ function readWorktreeAt(root, vendoredPath) {
 	return { kind: "file", bytes: fs.readFileSync(full) };
 }
 
-function loadRepoFromGit(repoUrl, pin) {
+export function loadRepoFromGit(repoUrl, pin) {
 	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "check-upstream-"));
 	try {
 		git(["init", "--bare", "-q", "-b", "main", tmp], tmp);
@@ -330,7 +330,7 @@ function changesFromDiff(diff, tmp) {
 		i = pathEnd + 1;
 		const parts = header.split(" ");
 		const status = parts[4];
-		if (parts.length !== 5 || (status !== "A" && status !== "M" && status !== "D")) {
+		if (parts.length !== 5 || !["A", "M", "T", "D"].includes(status)) {
 			throw new Error(`unexpected diff status ${status ?? header}`);
 		}
 		if (status === "A") {
@@ -343,7 +343,7 @@ function changesFromDiff(diff, tmp) {
 			binary: true,
 		});
 		changes.push({
-			change: status === "M" ? "modify" : "delete",
+			change: status === "D" ? "delete" : "modify",
 			path: changedPath,
 			pinBlob,
 		});
