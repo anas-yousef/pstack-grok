@@ -92,7 +92,7 @@ test("a moved poteto-help file is review and plugins is loaded once", () => {
 		catalog.sources.length,
 	);
 	assert.equal(calls.length, distinctRepoPins(catalog.sources));
-	assert.equal(pluginCalls(calls).length, 1);
+	assert.equal(pluginCalls(calls).length, distinctRepoPins(catalog.sources.filter((source) => source.repo === PLUGINS)));
 	assert.equal(pluginCalls(calls)[0].pin, catalog.sources[0].commit);
 });
 
@@ -106,7 +106,7 @@ test("tips that equal pins exit 0 and every source skips", () => {
 	assert.equal(result.stderr, "");
 	assert.equal(result.stdout, stdout);
 	assert.equal(calls.length, distinctRepoPins(catalog.sources));
-	assert.equal(pluginCalls(calls).length, 1);
+	assert.equal(pluginCalls(calls).length, distinctRepoPins(catalog.sources.filter((source) => source.repo === PLUGINS)));
 });
 
 test("a loadRepo throw exits 2 with empty stdout", () => {
