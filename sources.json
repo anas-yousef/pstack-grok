@@ -107,15 +107,6 @@
       }
     },
     {
-      "name": "astryx",
-      "repo": "https://github.com/meta/astryx",
-      "commit": "65ed0c0171c93e13eb3028743a4e04138d3c8146",
-      "paths": {
-        "plugins/astryx/skills/astryx/": ".cursor/skills/astryx/",
-        "LICENSE": ".cursor/third-party/astryx/LICENSE"
-      }
-    },
-    {
       "name": "shadcn-ui",
       "repo": "https://github.com/shadcn-ui/ui",
       "commit": "28ec0d7ad085fac9a03605318684cc8faa29917b",
