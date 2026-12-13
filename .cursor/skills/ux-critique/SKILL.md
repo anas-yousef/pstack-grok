@@ -61,7 +61,7 @@ When either reviewer cannot run, the review stays open. That covers no valid Cla
 
 Screenshots do not show how a screen behaves. Exercise these in the running app: a persistent shared layout, loading scoped to the part that is loading, pending or click feedback, and focus and keyboard. Cite the source for each finding and tell the reviewers where these live:
 
-- `../web-design-guidelines/REFERENCE.md`, the pinned rules. Tag `[WDG]`.
+- `../web-design-guidelines/references/command.md`, the pinned rules. Tag `[WDG]`.
 - `../vercel-react-best-practices/SKILL.md`, for React and Next.js code. Tag `[VRBP]`.
 - When the project uses Next.js, the docs in `node_modules/next/dist/docs/`. Read the installed version. Tag `[Next docs]`.
 
