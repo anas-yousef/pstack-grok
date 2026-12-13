@@ -11,7 +11,6 @@ A Cursor project setup that teaches agents how to work. It is [pstack](https://g
 - **addyosmani/agent-skills**. `spec-driven-development`, `planning-and-task-breakdown`, `incremental-implementation`, `documentation-and-adrs`, `shipping-and-launch`, `doubt-driven-development`, `performance-optimization`, `frontend-ui-engineering`, `browser-testing-with-devtools`.
 - **vercel-labs/agent-skills**. `vercel-react-best-practices`, `web-design-guidelines`.
 - **supabase/agent-skills**. `supabase`, `supabase-postgres-best-practices`.
-- **meta/astryx**. `astryx`.
 - **thermos** from `cursor/plugins`. `thermos`, `thermo-nuclear-review`, and their two review subagents.
 - **shadcn-ui/ui**. `shadcn`.
 - **Original work.** A Grok `pstack-models.mdc` with per-role efforts, the `pstack-prd-first.mdc` and `pstack-ux-critique.mdc` routing rules, the `pstack-test-clock.mdc` and `pstack-regression-tests.mdc` testing rules, the `profiles/` model mixes, the `principle-follow-official-docs` skill, the `committed-browser-proof` skill, the `local-supabase` skill, the `build-auto` skill, the `spec` skill, the `legacy-critique` skill, the `prd` skill, the `merge-reviews` skill, the `ux-critique` skill, the interrogate trigger list, and eight poteto-mode playbooks: greenfield, DB migration, dependency upgrade, external side effects, security and privacy, observability, deploy and rollback, and incident hotfix.
@@ -26,7 +25,7 @@ Run from the root of a new or existing git repo. No login is needed, and init cr
 curl -fsSL https://raw.githubusercontent.com/anas-yousef/pstack-grok/main/scripts/init | sh -s --
 ```
 
-Init copies `.cursor/` from the selected catalog commit, installs the `grok` model profile, records the source in `.cursor/pstack-source.json`, and adds a short pstack section to `AGENTS.md`. It installs `scripts/sync-pstack` and `scripts/check-pstack`. Consumer `scripts/check-pstack.mjs` and the Claude catalog’s `scripts/pstack-claude-check.mjs` stay untouched. Existing project prose, unrelated skills, product `verify-*` skills, and `CLAUDE.md` stay. Run `/poteto-mode` in Cursor after setup. All 97 catalog skills support automatic discovery, including poteto-mode, principle-*, prd, tdd, build-auto, and swarm. The skill bodies keep their existing routing and approval requirements.
+Init copies `.cursor/` from the selected catalog commit, installs the `grok` model profile, records the source in `.cursor/pstack-source.json`, and adds a short pstack section to `AGENTS.md`. It installs `scripts/sync-pstack` and `scripts/check-pstack`. Consumer `scripts/check-pstack.mjs` and the Claude catalog’s `scripts/pstack-claude-check.mjs` stay untouched. Existing project prose, unrelated skills, product `verify-*` skills, and `CLAUDE.md` stay. Run `/poteto-mode` in Cursor after setup. All 105 catalog skills support automatic discovery, including poteto-mode, principle-*, prd, tdd, build-auto, and swarm. The skill bodies keep their existing routing and approval requirements.
 
 Pass `--profile grok-opus` or `--profile design-heavy` to select another mix, `--commit <40-digit-sha>` to select a commit, or `--repo <https-url-or-absolute-path>` to use a fork or local checkout. Without `--commit`, init uses the catalog's current default-branch tip.
 
@@ -84,7 +83,6 @@ Upstream files are vendored byte for byte except these:
 
 - Skill frontmatter omits `disable-model-invocation: true` across the catalog so all skills can be discovered automatically.
 - `accessibility-checklist.md` (`.cursor/references/` and the `references/shared/` copies in `frontend-ui-engineering` and `shipping-and-launch`). Upstream sends audits to `accessibility-engineering`, which the catalog does not ship. The line names this checklist instead.
-- `astryx/SKILL.md` carries one added scope sentence above its managed block (Astryx for visuals only; behaviour follows the Next.js docs, vercel-react-best-practices and web-design-guidelines). Astryx hashes the whole file, so it now counts as edited and `astryx init --user` leaves it alone. Reapply the sentence after copying upstream.
 
 - `setup-pstack/SKILL.md`. One added sentence. It reads and writes the project `.cursor/rules/pstack-models.mdc` when that file exists.
 - `arena/SKILL.md`, `swarm/SKILL.md`, `interrogate/SKILL.md`, `poteto-help/SKILL.md`. One added sentence each. They read the project `.cursor/rules/pstack-models.mdc` when that file exists.
