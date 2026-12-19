@@ -19,7 +19,7 @@ When the user did not name an old repo, use the numbered steps below.
 4. Boot the smallest scaffold that runs end to end. When that scaffold uses a third-party library, platform, or service, follow **principle-follow-official-docs**. When the product needs a real backend database, auth, or row-level security, follow **local-supabase**. Then run **create-verification-skill** once, so every later check drives the real app. For a browser or UI surface, also satisfy **committed-browser-proof**.
 5. Run **build-auto** to build the features.
 6. When a step needs an action only a human can take in a third-party dashboard, run the **wizard** skill for that step alone. Keep building everything else.
-7. Before claiming any slice done, run **verification-before-completion**. A claim without fresh command output is not done.
+7. Before claiming any slice done, run **verification-before-completion**. A claim without fresh command output is not done. Before claiming a first production release ready, or when shipping a new critical async or external path, also satisfy **prod-observability-check**.
 8. Commit in small ordered units, per the **sequence-verifiable-units** principle skill.
 9. Run **Opening a PR**.
 
