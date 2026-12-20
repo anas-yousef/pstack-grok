@@ -48,7 +48,7 @@
     {
       "name": "mattpocock-skills",
       "repo": "https://github.com/mattpocock/skills",
-      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "paths": {
         "skills/engineering/domain-modeling/": ".cursor/skills/domain-modeling/",
         "skills/productivity/writing-for-agents/": ".cursor/skills/writing-for-agents/",
@@ -61,7 +61,7 @@
     {
       "name": "addy-agent-skills",
       "repo": "https://github.com/addyosmani/agent-skills",
-      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
       "paths": {
         "skills/spec-driven-development/": ".cursor/skills/spec-driven-development/",
         "skills/planning-and-task-breakdown/": ".cursor/skills/planning-and-task-breakdown/",
