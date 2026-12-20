@@ -66,7 +66,7 @@ superpowers
 
 mattpocock/skills
   Source:  https://github.com/mattpocock/skills (skills/)
-  Commit:  8497ce434abe59d36dc159ef47d46b4f84912c4f
+  Commit:  6634aff3416b6cd9cc6ac825ab68349096ff35eb
   License: MIT, Copyright (c) 2026 Matt Pocock. See .cursor/third-party/mattpocock-skills/LICENSE.
   Files:   .cursor/skills/domain-modeling, .cursor/skills/writing-for-agents,
            .cursor/skills/wizard, .cursor/skills/grill-me,
@@ -75,7 +75,7 @@ mattpocock/skills
 
 addyosmani/agent-skills
   Source:  https://github.com/addyosmani/agent-skills (skills/ and two checklist files)
-  Commit:  57d90c8b288b6d87787e6451f24af6e095ef4488
+  Commit:  6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
   License: MIT, Copyright (c) 2025 Addy Osmani. See .cursor/third-party/addy-agent-skills/LICENSE.
   Files:   .cursor/skills/spec-driven-development,
            .cursor/skills/planning-and-task-breakdown,
